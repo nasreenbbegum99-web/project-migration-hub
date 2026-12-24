@@ -11,7 +11,7 @@ import { wedding } from "@/config/wedding";
 const shareTitle = "The Eternal Duas | Wedding Invitation";
 const shareDescription =
   "With the blessings of Allah, we joyfully invite you to celebrate our special day. Join us in our beautiful journey of love, duas and togetherness.";
-const shareImagePath = "/wedding-invitation-preview.jpg";
+const shareImagePath = "/wedding-entrance-preview.jpg";
 
 export const Route = createFileRoute("/")({
   ssr: false,
@@ -32,7 +32,7 @@ export const Route = createFileRoute("/")({
         { property: "og:image:type", content: "image/jpeg" },
         { property: "og:image:width", content: "1200" },
         { property: "og:image:height", content: "630" },
-        { property: "og:image:alt", content: "Imran & Muskan wedding invitation card with gold borders and a wax seal" },
+        { property: "og:image:alt", content: "Palace entrance of the Imran & Muskan wedding invitation" },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: shareTitle },
         { name: "twitter:description", content: shareDescription },
