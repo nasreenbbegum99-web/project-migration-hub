@@ -1,0 +1,103 @@
+{
+  "source": "code-archive (imran-muskan-palace-invites-main.zip, Lovable TanStack Start project that used Lovable Cloud)",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "TanStack Start app: 3D wedding invitation (three.js), single route /",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "none (music and sharing image wait on the two media files)"
+    },
+    {
+      "capability": "schema",
+      "source": "drizzle migration 0000: public.wedding_rsvps (insert-only for guests, RLS)",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Recreate in Lovable Cloud once it is turned on (held: first build is frontend-only)"
+    },
+    {
+      "capability": "records",
+      "source": "wedding_rsvps rows in the source project's database; no export in archive",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Ask user for CSV/JSON export of wedding_rsvps; import after Cloud is on"
+    },
+    {
+      "capability": "auth identities",
+      "source": "none: no sign-in UI or auth calls in app code (only generated integration helpers)",
+      "outcome": "not applicable",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "authorization",
+      "source": "RLS: anon/authenticated may only INSERT valid RSVPs; no read access",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Recreate with the schema in Lovable Cloud"
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "Two Lovable asset pointers (wedding-invitation-cover.jpg 112 KB, wedding-nasheed.m4a 6.6 MB) owned by the source project; bytes not in archive and not downloadable (404 on published site, 401 on source preview)",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "User attaches the two original files; create new assets, restore music.src and og:image"
+    },
+    {
+      "capability": "external providers",
+      "source": "Owner notification email via @lovable.dev/email-js notifyOwner (in saveRsvp); Google Fonts; Google Maps embed/links",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Fonts and maps preserved; owner email returns with the RSVP server code once Cloud is on"
+    },
+    {
+      "capability": "public endpoints",
+      "source": "submitRsvp server function (src/lib/rsvp.functions.ts + rsvp.server.ts; public, validated, honeypot); not called by the invitation UI",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Restore both files from the archive once Cloud is on; validation schema (rsvp.ts) and tests already migrated"
+    },
+    {
+      "capability": "callbacks",
+      "source": "none",
+      "outcome": "not applicable",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "webhooks",
+      "source": "none",
+      "outcome": "not applicable",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "schedules",
+      "source": "none (cron-auth.ts is a generated helper, unused)",
+      "outcome": "not applicable",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "secrets",
+      "source": "SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, LOVABLE_API_KEY (platform-managed); source .env excluded and never copied",
+      "outcome": "replace with this project's managed values",
+      "status": "pending",
+      "next_action": "Provided automatically when Cloud is turned on"
+    },
+    {
+      "capability": "cutover",
+      "source": "Source Lovable project and its published URL (imran-muskan-palace-invites.lovable.app, hard-coded as the sharing address)",
+      "outcome": "user decision",
+      "status": "pending",
+      "next_action": "User publishes this project; then set the sharing image address to the new published URL"
+    },
+    {
+      "capability": "verification",
+      "source": "vitest tests (countdown, rsvp, routing), browser check",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "none (8 tests pass; build OK; browser walk-through of entrance and invitation). Cloud-backed reply saving not yet verified"
+    }
+  ]
+}

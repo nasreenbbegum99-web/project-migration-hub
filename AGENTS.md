@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- The 3D invitation is built on three.js with the `3d-game` skill. Before any change to the scene, its rendering, or its performance, small fixes included, read that skill when it is in the skill list. Why: flicker, freezes, and lag in a three.js scene have causes that obvious fixes miss.
+- Wedding content lives in `src/config/wedding.ts`; components must read names, dates, venues, messages, and media settings from it. Why: the family needs one safe place to update the invitation.
