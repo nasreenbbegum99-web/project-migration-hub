@@ -86,8 +86,8 @@ export const wedding = {
   },
   music: {
     // The nasheed audio file; set to null to turn the music and its control off.
-    // Off until the original audio file is added to this project again.
-    src: null as string | null,
+    // The file is stored with the site in public/audio, so it is part of every deployment.
+    src: "/audio/wedding-nasheed.m4a" as string | null,
     // Playback loudness from 0 (silent) to 1 (full).
     volume: 0.6,
   },
