@@ -397,3 +397,24 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Gentle rising bars beside the music control while the nasheed plays. */
+@keyframes music-bar {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@utility music-bar {
+  height: 100%;
+  transform-origin: bottom;
+  animation: music-bar 1.2s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    transform: scaleY(0.7);
+  }
+}

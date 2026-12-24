@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { wedding } from "@/config/wedding";
 import { OrnamentDivider } from "./Ornaments";
-import { MusicButton, useMusic } from "./Music";
+import { useMusic } from "./Music";
 
 const PalaceScene = lazy(() => import("./PalaceScene"));
 
@@ -106,8 +106,6 @@ export function OpeningScene({ onComplete }: { onComplete: () => void }) {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_15%,var(--emerald-deep)_105%)] opacity-55" />
       <div className="absolute inset-x-0 top-0 h-56 bg-linear-to-b from-emerald-deep/90 via-emerald-deep/55 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 h-72 bg-linear-to-t from-emerald-deep via-emerald-deep/70 to-transparent" />
-
-      <MusicButton className="absolute top-4 right-4 z-20 sm:top-6 sm:right-6" />
 
       <div className="relative z-10 h-svh overflow-x-hidden overflow-y-auto">
         <motion.div

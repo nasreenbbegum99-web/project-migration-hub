@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AnimatePresence } from "motion/react";
 import { OpeningScene } from "@/components/invitation/OpeningScene";
 import { Invitation } from "@/components/invitation/Invitation";
-import { MusicProvider } from "@/components/invitation/Music";
+import { MusicControl, MusicProvider } from "@/components/invitation/Music";
 
 // The sharing preview image returns once the cover picture is added to this project again.
 const shareDescription =
@@ -35,6 +35,7 @@ function WeddingExperience() {
       <AnimatePresence mode="wait">
         {!entered ? <OpeningScene key="entrance" onComplete={completeOpening} /> : <Invitation key="invitation" />}
       </AnimatePresence>
+      <MusicControl />
     </MusicProvider>
   );
 }
