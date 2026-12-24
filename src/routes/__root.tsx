@@ -78,16 +78,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Imran & Muskan | Wedding Invitation" },
+      { title: "The Eternal Duas | Wedding Invitation" },
       {
         name: "description",
-        content: "Together with our families, we joyfully invite you to celebrate our special day. Tap to open our wedding invitation.",
+        content: "With the blessings of Allah, we joyfully invite you to celebrate our special day. Join us in our beautiful journey of love, duas and togetherness.",
       },
       { name: "theme-color", content: "#063D32" },
-      { property: "og:title", content: "Imran & Muskan | Wedding Invitation" },
+      { property: "og:title", content: "The Eternal Duas | Wedding Invitation" },
       {
         property: "og:description",
-        content: "Together with our families, we joyfully invite you to celebrate our special day. Tap to open our wedding invitation.",
+        content: "With the blessings of Allah, we joyfully invite you to celebrate our special day. Join us in our beautiful journey of love, duas and togetherness.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

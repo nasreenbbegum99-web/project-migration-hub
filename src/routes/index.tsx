@@ -4,25 +4,42 @@ import { AnimatePresence } from "motion/react";
 import { OpeningScene } from "@/components/invitation/OpeningScene";
 import { Invitation } from "@/components/invitation/Invitation";
 import { MusicControl, MusicProvider } from "@/components/invitation/Music";
+import { getSiteOrigin } from "@/lib/site-origin";
+import { wedding } from "@/config/wedding";
 
-// The sharing preview image returns once the cover picture is added to this project again.
+// What WhatsApp and other apps show when the invitation link is shared.
+const shareTitle = "The Eternal Duas | Wedding Invitation";
 const shareDescription =
-  "Together with our families, we joyfully invite you to celebrate our special day. Tap to open our wedding invitation.";
+  "With the blessings of Allah, we joyfully invite you to celebrate our special day. Join us in our beautiful journey of love, duas and togetherness.";
+const shareImagePath = "/wedding-invitation-preview.jpg";
 
 export const Route = createFileRoute("/")({
   ssr: false,
-  head: () => ({
-    meta: [
-      { title: "Imran & Muskan | Wedding Invitation" },
-      { name: "description", content: shareDescription },
-      { property: "og:title", content: "Imran & Muskan | Wedding Invitation" },
-      { property: "og:description", content: shareDescription },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Imran & Muskan | Wedding Invitation" },
-      { name: "twitter:description", content: shareDescription },
-    ],
-  }),
+  head: () => {
+    const siteUrl: string | null = wedding.site.url;
+    const shareImage = `${siteUrl ?? getSiteOrigin()}${shareImagePath}`;
+    return {
+      meta: [
+        { title: shareTitle },
+        { name: "description", content: shareDescription },
+        { property: "og:title", content: shareTitle },
+        { property: "og:description", content: shareDescription },
+        { property: "og:type", content: "website" },
+        // A full address once it is set in the wedding settings.
+        { property: "og:url", content: siteUrl ? `${siteUrl}/` : "/" },
+        { property: "og:image", content: shareImage },
+        { property: "og:image:secure_url", content: shareImage },
+        { property: "og:image:type", content: "image/jpeg" },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        { property: "og:image:alt", content: "Imran & Muskan wedding invitation card with gold borders and a wax seal" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: shareTitle },
+        { name: "twitter:description", content: shareDescription },
+        { name: "twitter:image", content: shareImage },
+      ],
+    };
+  },
   component: WeddingExperience,
 });
 

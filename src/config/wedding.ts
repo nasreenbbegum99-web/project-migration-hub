@@ -91,6 +91,11 @@ export const wedding = {
     // Playback loudness from 0 (silent) to 1 (full).
     volume: 0.6,
   },
+  site: {
+    // The final web address of the invitation, such as "https://imran-muskan.vercel.app" (no slash at the end).
+    // Add it once the hosting gives the site its address; while null, the sharing picture uses whatever address the site is opened from.
+    url: null as string | null,
+  },
   photos: {
     // Optional: add a licensed couple portrait URL to use in the couple section.
     couple: null as string | null,
